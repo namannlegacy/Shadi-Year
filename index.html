@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marriage Vibe Check | Future Predictions</title>
+    <style>
+        :root {
+            --accent: #ff007a;
+            --secondary: #00f2ff;
+            --bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            padding: 60px 20px;
+            background: radial-gradient(circle at top, #321030 0%, #0a0a0a 100%);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        /* Input Section */
+        .calculator-card {
+            background: var(--card-bg);
+            margin: 20px;
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        input {
+            width: 80%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #333;
+            background: #000;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn-check {
+            background: linear-gradient(45deg, var(--accent), #ff4d00);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 0, 122, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-check:hover { transform: scale(1.05); }
+
+        /* Results Area */
+        #result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* Knowledge Section */
+        .info-section {
+            padding: 40px 20px;
+            text-align: left;
+        }
+
+        .fact-card {
+            background: #111;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .fact-card h3 { color: var(--secondary); margin-top: 0; }
+
+        /* Follow Section */
+        .follow-card {
+            background: linear-gradient(135deg, #222, #000);
+            padding: 40px 20px;
+            margin: 40px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--accent);
+        }
+
+        .insta-btn {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Marriage Vibe Check 💍</h1>
+        <p class="subtitle">Does your name reveal your "Shaadi" timeline? Let's decode the energy. ✨</p>
+    </section>
+
+    <div class="calculator-card">
+        <input type="text" id="userName" placeholder="Type your name here..." maxlength="20">
+        <br>
+        <button class="btn-check" onclick="calculateMarriage()">Check My Year 🔮</button>
+        
+        <div id="result-box">
+            <h2 id="year-output" style="color: var(--secondary);"></h2>
+            <p id="message-output"></p>
+        </div>
+    </div>
+
+    <section class="info-section">
+        <h2>The Science (Psychology) 🧠</h2>
+        
+        <div class="fact-card">
+            <h3>Sound Symbolism</h3>
+            <p>Psychology suggests certain sounds in names trigger specific personality traits. "Hard" sounds (K, T, B) often indicate ambitious partners, while "Soft" sounds (L, M, S) lean towards emotional connections.</p>
+        </div>
+
+        <div class="fact-card">
+            <h3>The Alphabet Curve</h3>
+            <p>Numerology (Name Number) can predict your "Maturity Peak"—the age where you are most likely to attract a life partner. It’s not magic, it’s vibration, fam!</p>
+        </div>
+
+        <div class="fact-card">
+            <h3>Gen Z Reality Check</h3>
+            <p>According to current trends, 85% of people with "Modern Names" (ending in 'a' or 'i') are opting for late marriages (28-32 years) to focus on their hustle first.</p>
+        </div>
+    </section>
+
+    <div class="follow-card">
+        <h2>Did that hit close to home? 🏹</h2>
+        <p>I post deep dives into <b>Human Psychology & Mindset</b> every single day. Don't miss the next vibe check.</p>
+        <a href="https://instagram.com/namannlegacy" class="insta-btn">FOLLOW @namannlegacy</a>
+    </div>
+
+    <script>
+        function calculateMarriage() {
+            const name = document.getElementById('userName').value.trim();
+            const resultBox = document.getElementById('result-box');
+            const yearOutput = document.getElementById('year-output');
+            const messageOutput = document.getElementById('message-output');
+
+            if (name === "") {
+                alert("Pehle naam toh likho, Boss! 😂");
+                return;
+            }
+
+            // Simple "Fun" logic based on name length and first letter
+            const baseAge = 22;
+            const variation = (name.length % 7) + (name.charCodeAt(0) % 5);
+            const predictedAge = baseAge + variation;
+            const currentYear = new Date().getFullYear();
+            const marriageYear = currentYear + (predictedAge - 22);
+
+            resultBox.style.display = "block";
+            yearOutput.innerText = "Target Year: " + marriageYear;
+            
+            let msg = "";
+            if (variation < 3) msg = "Looks like an early shaadi for you! Love is in the air. ❤️";
+            else if (variation < 6) msg = "You're taking your time to find 'The One'. Solid choice! 🥂";
+            else msg = "Career first, Shaadi later. You're going to be a power couple! 💼🔥";
+
+            messageOutput.innerText = name + ", " + msg;
+        }
+    </script>
+
+</body>
+</html>
